@@ -34,8 +34,6 @@ Planned functionality, grouped by module and user type:
 | **Patients** | Register patient, update and search records, view treatment history | Staff, Admin, Patient |
 | | Enter diagnosis | Doctor |
 | | Assign patient to doctor | Admin / Receptionist |
-| **Medicine** | Write prescription | Doctor |
-| | Check stock, issue medicine | Staff / Pharmacist |
 | **Facility** | Check room availability, view beds per room | Staff, Patient |
 | | Assign room / bed, discharge | Staff |
 | **Billing** | Generate bill, view bills, make payment | Staff, Patient, Admin |
@@ -55,7 +53,7 @@ The extended-scope items are not in the Level 1 DFD yet. Update the DFD and clas
 | `auth` | Written: `SessionManager`, `LoginView`, `SwingLoginView`, `AuthController` |
 | `staff` | Written: `Staff`, `Doctor`, `StaffRepository`, `StaffView`, `SwingStaffView`, `StaffController` |
 | `patients` | Written: `Patient` ,`PatientPortalModel`, `PatientRepository`,`PatientController`,`PatientPortalView` |
-|  `facility`, `billing`, `admin` | Not started |
+|  `facility`, `billing`, `admin` | Written |
 | `HospitalApp` (entry point) | Written |
 
 ---
@@ -108,45 +106,11 @@ medicine┤
 | Package | DFD element |
 |---|---|
 | `patients` | 1.0 Manage Patient, D1 Patient Database |
-| `medicine` | 2.0 Assign Medicine, D2 Medicine Database |
 | `facility` | 3.0 Assign Room / Facility, D3 Room / Facility Database |
 | `staff` | 4.0 Manage Staff / Doctor, D4 Staff Database |
 | `billing` | 5.0 Manage Billing (added after DFD review) |
 
----
 
-## Project Structure
-
-```
-hospital-management-system/
-├── README.md
-├── pom.xml                       (to be added)
-├── .gitignore
-├── docs/
-│   ├── dfd/                      Level 0 and Level 1 DFD
-│   └── uml/                      class diagram, MVC diagram, use cases
-└── src/
-    ├── main/java/org/hosp1/
-    │   ├── HospitalApp.java      entry point (to be written)
-    │   ├── common/
-    │   │   ├── model/            User (abstract parent)
-    │   │   ├── repository/       UserProvider
-    │   │   └── util/             PasswordUtil
-    │   ├── auth/
-    │   │   ├── model/            SessionManager
-    │   │   ├── view/             LoginView, SwingLoginView
-    │   │   └── controller/       AuthController
-    │   ├── staff/
-    │   │   ├── model/            Staff, Doctor, StaffRepository
-    │   │   ├── view/             StaffView, StaffFormData, SwingStaffView
-    │   │   └── controller/       StaffController
-    │   ├── patients/
-    │   │   └── model/            Patient
-    │   └── ...                   medicine, facility, billing, admin (planned)
-    └── test/java/org/hosp1/      mirrors main
-```
-
----
 
 ## Getting Started
 
@@ -244,7 +208,7 @@ Assign one owner per package so reviews and conflicts are clear:
 ## Roadmap
 
 1. **Sprint 1:** finish `common`, `staff`, `patients` and a seeded login.
-2. **Sprint 2:** `medicine` and `facility`.
+2. **Sprint 2:** `facility`.
 3. **Sprint 3:** `billing`, `admin` and registration flows.
 4. **Sprint 4:** integrate in `HospitalApp`, testing, bug fixing, documentation.
 
@@ -255,4 +219,4 @@ Assign one owner per package so reviews and conflicts are clear:
 
 
 **Course:** B.Tech, 3rd year, 5th semester
-**Guide / Faculty:** _Dr. Kamalesh Karmakar_
+**Faculty:** _Dr. Kamalesh Karmakar_
