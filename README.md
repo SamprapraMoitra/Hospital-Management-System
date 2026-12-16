@@ -54,10 +54,9 @@ The extended-scope items are not in the Level 1 DFD yet. Update the DFD and clas
 | `common` | `User`, `UserProvider`, `PasswordUtil` written |
 | `auth` | Written: `SessionManager`, `LoginView`, `SwingLoginView`, `AuthController` |
 | `staff` | Written: `Staff`, `Doctor`, `StaffRepository`, `StaffView`, `SwingStaffView`, `StaffController` |
-| `patients` | `Patient` model only. Repository, view and controller still to do |
-| `medicine`, `facility`, `billing`, `admin` | Not started |
-| `HospitalApp` (entry point) | Not written yet |
-| `pom.xml` | Not added yet |
+| `patients` | Written: `Patient` ,`PatientPortalModel`, `PatientRepository`,`PatientController`,`PatientPortalView` |
+|  `facility`, `billing`, `admin` | Not started |
+| `HospitalApp` (entry point) | Written |
 
 ---
 
@@ -181,9 +180,6 @@ javac -d out (Get-ChildItem -Recurse src/main/java -Filter *.java).FullName
 ```
 
 ### Run
-
-`HospitalApp` is not written yet, so there is nothing to launch. Once it exists:
-
 ```bash
 java -cp out org.hosp1.HospitalApp
 ```
@@ -202,19 +198,7 @@ Seed one admin account in `HospitalApp` for development, using
 
 ---
 
-## Design Patterns and Collections
 
-**Patterns used**
-
-| Pattern | Where |
-|---|---|
-| MVC | Every feature package |
-| Repository | `StaffRepository` and the future repositories |
-| Dependency Injection (constructor) | Controllers receive their view and repository |
-| Strategy / program to an interface | `StaffView`, `LoginView`, `UserProvider` |
-| Observer / callback | View actions such as `setAddAction(...)` |
-| DTO | `StaffFormData` |
-| Domain model / POJO | `User`, `Staff`, `Doctor`, `Patient` |
 
 **Java Collections used**
 
@@ -229,32 +213,6 @@ Planned: `HashSet` (unique items), `TreeMap` (sorted medicine names), `Queue` an
 
 ---
 
-## Team Workflow
-
-### Branches
-
-| Branch | Purpose |
-|---|---|
-| `main` | Always working. Only receives merges from `develop` |
-| `develop` | Integration branch |
-| `feature/<module>-<task>` | One branch per task, for example `feature/patients-register` |
-
-Nobody commits directly to `main` or `develop`.
-
-### Pull requests
-
-1. Pull the latest `develop` into your branch.
-2. Open a pull request into `develop`.
-3. At least one teammate reviews it before merging.
-4. Describe any dependency on another module in the PR description.
-
-### Commit messages
-
-```
-feat(patients): add PatientRepository
-fix(staff): reject duplicate email on update
-docs(readme): update project status
-```
 
 ### Ownership
 
@@ -262,10 +220,10 @@ Assign one owner per package so reviews and conflicts are clear:
 
 | Member | Packages |
 |---|---|
-| _name_ | `staff`, `admin` |
-| _name_ | `patients`, `auth` |
-| _name_ | `medicine`, `facility` |
-| _name_ | `billing`, `common`, `HospitalApp`, tests and docs |
+| _Samiran Chatterjee_ | `staff`, `admin` |
+| _Samprapta Moitra_ | `patients`, `auth` |
+| _Devdutta Roy_ |  `facility` |
+| _Debmalya Chowdhury & Debjani Pal_ | `billing`, `common`, `HospitalApp`, tests and docs |
 
 `common` and `HospitalApp` are touched by everyone, so a change there needs its owner's approval.
 
@@ -290,18 +248,11 @@ Assign one owner per package so reviews and conflicts are clear:
 3. **Sprint 3:** `billing`, `admin` and registration flows.
 4. **Sprint 4:** integrate in `HospitalApp`, testing, bug fixing, documentation.
 
-Before coding the extended scope (appointments and lab tests), update the DFD and class diagram so the design and the code stay consistent.
+
 
 ---
 
-## Team
 
-| Name | Role / Modules |
-|---|---|
-| _add name_ | _add role_ |
-| _add name_ | _add role_ |
-| _add name_ | _add role_ |
-| _add name_ | _add role_ |
 
 **Course:** B.Tech, 3rd year, 5th semester
-**Guide / faculty:** _add name_
+**Guide / Faculty:** _Dr. Kamalesh Karmakar_
